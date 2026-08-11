@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toon Attack — Download</title>
+<meta name="description" content="Download the Toon Attack Android APK.">
+<style>
+  :root {
+    --ink: #14111f;
+    --ink-deep: #0c0a15;
+    --panel: #1f1a2e;
+    --panel-edge: #2c2542;
+    --pop: #ff3d7a;
+    --pop-dim: #c4295c;
+    --electro: #2fe1ff;
+    --poison: #9cff57;
+    --paper: #fbf3e6;
+    --ink-soft: #b8afd1;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    position: relative;
+    overflow-x: hidden;
+
+    background-image:
+      radial-gradient(circle at 18% 20%, rgba(255, 61, 122, 0.24), transparent 40%),
+      radial-gradient(circle at 84% 78%, rgba(47, 225, 255, 0.18), transparent 42%),
+      repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 14px);
+    background-color: var(--ink);
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, var(--panel), var(--ink-deep));
+    border: 1px solid var(--panel-edge);
+    clip-path: polygon(0 18px, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    padding: 40px 32px 32px;
+    box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--electro);
+    margin: 0 0 22px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--electro);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    flex: none;
+  }
+
+  .wordmark {
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 10vw, 56px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    color: var(--paper);
+    display: inline-block;
+    transform: rotate(-2deg);
+    text-wrap: balance;
+    -webkit-text-stroke: 2px var(--ink-deep);
+    text-shadow:
+      3px 3px 0 var(--ink-deep),
+      3px 3px 0 var(--ink-deep),
+      6px 6px 0 var(--pop-dim),
+      6px 6px 18px rgba(255, 61, 122, 0.35);
+  }
+
+  .tagline {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 18px 0 30px;
+  }
+
+  .tagline strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px 20px;
+    background: var(--pop);
+    color: var(--ink-deep);
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+    box-shadow: 0 6px 0 var(--pop-dim), 0 14px 30px -10px rgba(255, 61, 122, 0.55);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    cursor: pointer;
+  }
+
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--pop-dim), 0 18px 34px -8px rgba(255, 61, 122, 0.6); }
+  .cta:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--pop-dim), 0 8px 20px -10px rgba(255, 61, 122, 0.5); }
+  .cta:focus-visible { outline: 3px solid var(--electro); outline-offset: 3px; }
+
+  .cta svg { width: 20px; height: 20px; flex: none; }
+
+  .fine-print {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 12px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 30px 0 0;
+    background: var(--panel-edge);
+    border: 1px solid var(--panel-edge);
+  }
+
+  .stat {
+    background: var(--ink-deep);
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--poison);
+    margin-bottom: 5px;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--paper);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .install-note {
+    margin: 28px 0 0;
+    padding-top: 22px;
+    border-top: 1px dashed var(--panel-edge);
+  }
+
+  .install-note p {
+    margin: 0 0 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .install-note ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .install-note li::marker {
+    color: var(--electro);
+    font-weight: 700;
+  }
+
+  .footer-credit {
+    text-align: center;
+    font-size: 11px;
+    color: var(--panel-edge);
+    margin-top: 18px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark { animation: settle 5s ease-in-out infinite; }
+  }
+
+  @keyframes settle {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(-1deg); }
+  }
+
+  @media (max-width: 380px) {
+    .card { padding: 32px 22px 26px; }
+    .stat-value { font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card">
+    <p class="eyebrow">Free · Android APK</p>
+    <h1 class="wordmark">Toon Attack</h1>
+    <p class="tagline">A toon-style multiplayer brawler. Grab power-ups, poison your rivals, and land the last hit — <strong>be the toon standing.</strong></p>
+
+    <a class="cta" href="https://github.com/emanfernandezdev/toon-attack-releases/releases/download/v26.8.11/Toon.Attack.ymd.26.8.11.apk" download target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>
+      Download APK
+    </a>
+    <p class="fine-print">v26.8.11 · 302 MB · direct from GitHub</p>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Platform</span>
+        <span class="stat-value">Android</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Version</span>
+        <span class="stat-value">26.8.11</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Size</span>
+        <span class="stat-value">302 MB</span>
+      </div>
+    </div>
+
+    <div class="install-note">
+      <p>First time sideloading?</p>
+      <ol>
+        <li>Tap Download and wait for it to finish.</li>
+        <li>Open the downloaded file from your notifications.</li>
+        <li>If asked, allow installs from this source — then tap Install.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
