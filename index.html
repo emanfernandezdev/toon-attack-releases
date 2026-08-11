@@ -238,11 +238,11 @@
     <h1 class="wordmark">Toon Attack</h1>
     <p class="tagline">A toon-style multiplayer brawler. Grab power-ups, poison your rivals, and land the last hit — <strong>be the toon standing.</strong></p>
 
-    <a class="cta" href="https://github.com/emanfernandezdev/toon-attack-releases/releases/download/v26.8.11/Toon.Attack.ymd.26.8.11.apk" download target="_blank" rel="noopener">
+    <a class="cta" id="download-link" href="https://github.com/emanfernandezdev/toon-attack-releases/releases/download/v26.8.11/Toon.Attack.ymd.26.8.11.apk" download target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M6 11l6 6 6-6"/><path d="M4 20h16"/></svg>
       Download APK
     </a>
-    <p class="fine-print">v26.8.11 · 302 MB · direct from GitHub</p>
+    <p class="fine-print" id="fine-print">v26.8.11 · 302 MB · direct from GitHub</p>
 
     <div class="stats">
       <div class="stat">
@@ -251,11 +251,11 @@
       </div>
       <div class="stat">
         <span class="stat-label">Version</span>
-        <span class="stat-value">26.8.11</span>
+        <span class="stat-value" id="stat-version">26.8.11</span>
       </div>
       <div class="stat">
         <span class="stat-label">Size</span>
-        <span class="stat-value">302 MB</span>
+        <span class="stat-value" id="stat-size">302 MB</span>
       </div>
     </div>
 
@@ -269,6 +269,48 @@
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var API_URL = "https://api.github.com/repos/emanfernandezdev/toon-attack-releases/releases/latest";
+
+  function formatSize(bytes) {
+    return Math.round(bytes / 1024 / 1024) + " MB";
+  }
+
+  fetch(API_URL, { headers: { Accept: "application/vnd.github+json" } })
+    .then(function (res) {
+      if (!res.ok) throw new Error("GitHub API returned " + res.status);
+      return res.json();
+    })
+    .then(function (release) {
+      var asset = (release.assets || []).find(function (a) {
+        return /\.apk$/i.test(a.name);
+      });
+      if (!asset) return;
+
+      var tag = release.tag_name || "";
+      var versionLabel = tag.replace(/^v/i, "");
+      var sizeLabel = formatSize(asset.size);
+
+      var link = document.getElementById("download-link");
+      if (link) link.href = asset.browser_download_url;
+
+      var finePrint = document.getElementById("fine-print");
+      if (finePrint) finePrint.textContent = tag + " · " + sizeLabel + " · direct from GitHub";
+
+      var versionStat = document.getElementById("stat-version");
+      if (versionStat) versionStat.textContent = versionLabel;
+
+      var sizeStat = document.getElementById("stat-size");
+      if (sizeStat) sizeStat.textContent = sizeLabel;
+    })
+    .catch(function (err) {
+      // silent fallback - the static href/text already in the page keep working as-is
+      console.warn("Toon Attack: could not fetch latest release info, showing last-known version.", err);
+    });
+})();
+</script>
 
 </body>
 </html>
